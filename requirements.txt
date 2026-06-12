@@ -1,0 +1,22 @@
+# Core
+PyYAML>=6.0
+
+# Passive recon
+shodan>=1.30          # Shodan API client
+requests>=2.31        # crt.sh and generic HTTP
+# theHarvester is invoked as an external binary (pipx install theHarvester)
+
+# Active recon
+dnspython>=2.4        # DNS resolution + brute force
+sublist3r>=1.1        # subdomain enumeration (optional; subprocess fallback)
+python-Wappalyzer>=0.3.1   # technology fingerprinting
+
+# Reporting
+Jinja2>=3.1           # HTML templating
+WeasyPrint>=60        # HTML -> PDF (preferred; no headless browser)
+
+# Async / concurrency helpers
+aiohttp>=3.9          # async HTTP for fingerprinting/crt.sh (phase 7)
+
+# Dev / test (optional)
+pytest>=8.0

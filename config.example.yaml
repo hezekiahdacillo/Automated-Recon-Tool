@@ -1,0 +1,75 @@
+# Automated Recon Tool — example configuration.
+#
+# Copy this file to `config.yaml` and fill in the blanks. `config.yaml` is
+# gitignored. Secrets should be supplied via environment variables using the
+# ${VAR} syntax below; the loader substitutes them at runtime so no real key
+# is ever committed.
+
+# ---------------------------------------------------------------------------
+# SCOPE & AUTHORIZATION  (first-class input — active modules are gated on this)
+# ---------------------------------------------------------------------------
+scope:
+  # Apex domains you are authorized to test. Subdomains are implicitly in scope.
+  domains:
+    - example.com
+  # Optional IP ranges (CIDR) you are authorized to test.
+  ip_ranges: []
+  # Hosts/domains to ALWAYS exclude (wins over the allow list).
+  out_of_scope: []
+  # Free-text note recorded in every report (e.g. engagement ref / ticket).
+  authorization_note: >-
+    Authorized security assessment. Replace this with your engagement
+    reference, client name, and authorization date.
+
+# ---------------------------------------------------------------------------
+# API KEYS  (read from environment via ${ENV_VAR}; never hardcode real keys)
+# ---------------------------------------------------------------------------
+api_keys:
+  shodan: ${SHODAN_API_KEY}
+  # theHarvester reads its own API keys from its own config; listed here for
+  # reference only.
+
+# ---------------------------------------------------------------------------
+# RATE LIMITS  (requests per second per service; `default` applies otherwise)
+# ---------------------------------------------------------------------------
+rate_limits:
+  default: 5
+  shodan: 1
+  dns: 20
+  crtsh: 2
+  http: 10
+
+# ---------------------------------------------------------------------------
+# MODULE SETTINGS
+# ---------------------------------------------------------------------------
+modules:
+  subdomains:
+    wordlist: wordlists/subdomains-small.txt
+    resolvers:
+      - 1.1.1.1
+      - 8.8.8.8
+    # Number of random labels used to detect wildcard DNS.
+    wildcard_probes: 3
+  theharvester:
+    sources:
+      - bing
+      - duckduckgo
+      - crtsh
+    binary: theHarvester        # path/name of the executable
+  shodan:
+    # Look up by domain and by each resolved IP.
+    query_by_domain: true
+    query_by_ip: true
+  fingerprint:
+    timeout: 15
+    user_agent: "recon-tool/0.1 (+authorized-testing)"
+
+# ---------------------------------------------------------------------------
+# OUTPUT
+# ---------------------------------------------------------------------------
+output:
+  dir: data
+  db_name: "{target}-{timestamp}.db"
+  json_name: "{target}-{timestamp}.json"
+  html_name: "{target}-{timestamp}.html"
+  pdf_name: "{target}-{timestamp}.pdf"

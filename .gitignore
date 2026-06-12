@@ -1,0 +1,40 @@
+# --- Secrets / config (never commit real keys or scope) ---
+recon/config.yaml
+config.yaml
+.env
+*.env
+
+# --- Run artifacts ---
+recon/data/
+data/
+*.db
+*.sqlite
+*.sqlite3
+reports/
+*.report.html
+*.report.pdf
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Stray nested placeholder repo (not part of this project) ---
+Automated-Recon-Tool/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
